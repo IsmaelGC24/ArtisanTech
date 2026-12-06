@@ -154,14 +154,14 @@ La URL del servicio aliado se puede cambiar con la variable `ALLIES_PRODUCTS_URL
 
 ## Inversión de dependencias (métodos de pago)
 
-El pedido no depende de un método de pago concreto sino de la interfaz `App\Interfaces\PaymentMethod`:
+El pedido no depende de un método de pago concreto sino de la interfaz `App\Interfaces\PaymentMethodInterface`:
 
 | Clase | Estado inicial del pedido | Nombre |
 |---|---|---|
 | `App\Util\CardPayment` | `paid` | `card` |
 | `App\Util\CashOnDeliveryPayment` | `pending` | `cash` |
 
-`AppServiceProvider` decide qué implementación entrega el contenedor de Laravel según el campo `payment_method` del formulario de checkout: `cash` entrega `CashOnDeliveryPayment`, cualquier otro valor entrega `CardPayment`. El modelo `Order::placeFromCart()` recibe un `PaymentMethod` sin saber cuál es.
+`PaymentMethodProvider` (en `app/Providers`, registrado en `bootstrap/providers.php`) decide qué implementación entrega el contenedor de Laravel según el campo `payment_method` del formulario de checkout: `cash` entrega `CashOnDeliveryPayment`, cualquier otro valor entrega `CardPayment`. `OrderController` la obtiene con `app(PaymentMethodInterface::class)` y el modelo `Order::placeFromCart()` recibe un `PaymentMethodInterface` sin saber cuál es.
 
 ## Usuarios de prueba
 
@@ -196,8 +196,9 @@ Ruta (routes/web.php, routes/api.php) → Controlador → Modelo (Eloquent) → 
 app/
 ├── Http/Controllers/   Controladores (public, Admin/ y Api/)
 ├── Http/Middleware/    SetLocale (idioma) y EnsureUserIsAdmin
-├── Interfaces/         PaymentMethod
+├── Interfaces/         PaymentMethodInterface
 ├── Models/             User, Product, Category, Brand, Order, OrderItem, Review
+├── Providers/          AppServiceProvider (paginación y clima en el layout), PaymentMethodProvider
 └── Util/               CardPayment, CashOnDeliveryPayment, MedellinWeather, AlliedStore
 
 public/css/custom.css   Estilos propios (se cargan después de Bootstrap)
