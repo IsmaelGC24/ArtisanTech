@@ -2,9 +2,6 @@
 
 namespace App\Providers;
 
-use App\Interfaces\PaymentMethodInterface;
-use App\Util\CardPayment;
-use App\Util\CashOnDeliveryPayment;
 use App\Util\MedellinWeather;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
@@ -14,13 +11,7 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->bind(PaymentMethodInterface::class, function ($app) {
-            if (request()->get('payment_method') === 'cash') {
-                return new CashOnDeliveryPayment;
-            } else {
-                return new CardPayment;
-            }
-        });
+        //
     }
 
     public function boot(): void
