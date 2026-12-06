@@ -2,7 +2,7 @@
 
 namespace App\Interfaces;
 
-interface PaymentMethod
+interface PaymentMethodInterface
 {
     public function getInitialStatus(): string;
 

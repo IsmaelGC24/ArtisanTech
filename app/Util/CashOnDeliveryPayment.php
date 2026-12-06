@@ -2,9 +2,9 @@
 
 namespace App\Util;
 
-use App\Interfaces\PaymentMethod;
+use App\Interfaces\PaymentMethodInterface;
 
-class CashOnDeliveryPayment implements PaymentMethod
+class CashOnDeliveryPayment implements PaymentMethodInterface
 {
     public function getInitialStatus(): string
     {

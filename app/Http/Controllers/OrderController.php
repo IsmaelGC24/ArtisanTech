@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreOrderRequest;
-use App\Interfaces\PaymentMethod;
+use App\Interfaces\PaymentMethodInterface;
 use App\Models\Order;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -43,7 +43,7 @@ class OrderController extends Controller
             return redirect()->route('cart.index');
         }
 
-        $paymentMethod = app(PaymentMethod::class);
+        $paymentMethod = app(PaymentMethodInterface::class);
         $order = Order::placeFromCart($request->user(), $cart, $paymentMethod);
 
         if ($order === null) {
