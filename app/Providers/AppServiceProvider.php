@@ -18,7 +18,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Paginator::useBootstrapFive();
         View::composer('layouts.app', function ($view) {
-            $view->with('weather', app(MedellinWeather::class)->getCurrent());
+            $view->with('weather', (new MedellinWeather)->getCurrent());
         });
     }
 }

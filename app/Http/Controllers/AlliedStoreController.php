@@ -9,7 +9,7 @@ class AlliedStoreController extends Controller
 {
     public function index(): View
     {
-        $store = app(AlliedStore::class);
+        $store = new AlliedStore;
 
         $viewData = [];
         $viewData['products'] = $store->getProducts();
