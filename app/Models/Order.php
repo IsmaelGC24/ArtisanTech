@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Interfaces\PaymentMethod;
+use App\Interfaces\PaymentMethodInterface;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -149,7 +149,7 @@ class Order extends Model
         return $user->isAdmin() || $this->getUserId() === $user->getId();
     }
 
-    public static function placeFromCart(User $user, array $cart, PaymentMethod $paymentMethod): ?Order
+    public static function placeFromCart(User $user, array $cart, PaymentMethodInterface $paymentMethod): ?Order
     {
         return DB::transaction(function () use ($user, $cart, $paymentMethod) {
             $products = Product::where('active', true)
